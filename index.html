@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Horizon Trails — Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>Horizon Trails Travel Agency</h1>
+        <nav aria-label="Main Navigation">
+            <a href="index.html" class="active">Home</a>
+            <a href="planner.html">Trip Planner</a>
+            <a href="registration.html">Booking Request</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Plan Your Next Journey</h2>
+            <p>
+                Browse trips across the Northern Areas of Pakistan, Inner City tours, and
+                City to City transfers. Use our interactive planner to build a trip plan,
+                calculate your quotation, check your budget, and submit a booking request.
+            </p>
+            <!-- Required single inline JS event handler -->
+            <button type="button"
+                onclick="alert('Welcome to Horizon Trails! Explore northern escapes, inner-city walks, and intercity transfers.')">
+                Welcome Greeting
+            </button>
+        </section>
+
+        <section class="card">
+            <h2>Tour Catalogue Summary</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">Available Tours</span>
+                    <strong id="total-count">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Lowest Fare</span>
+                    <strong id="min-price">PKR 0.00</strong>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Highest Fare</span>
+                    <strong id="max-price">PKR 0.00</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="card notice-box">
+            <h2>JavaScript Requirement Notice</h2>
+            <p>
+                The Interactive Trip Planner and Booking Request Form rely on JavaScript
+                for live calculations and input validation. If JavaScript is turned off in
+                your browser, please contact our booking desk at
+                <strong>bookings@horizontrails.pk</strong> or call +92-42-555-0196.
+            </p>
+        </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script>
+        // Embedded JavaScript to calculate Home summary from data.js
+        function renderHomeSummary() {
+            const countEl = document.getElementById("total-count");
+            const minEl = document.getElementById("min-price");
+            const maxEl = document.getElementById("max-price");
+
+            if (!tours || tours.length === 0) {
+                return;
+            }
+
+            let lowest = tours[0].price;
+            let highest = tours[0].price;
+
+            for (let i = 1; i < tours.length; i++) {
+                if (tours[i].price < lowest) {
+                    lowest = tours[i].price;
+                }
+                if (tours[i].price > highest) {
+                    highest = tours[i].price;
+                }
+            }
+
+            countEl.textContent = String(tours.length);
+            minEl.textContent = "PKR " + lowest.toFixed(2);
+            maxEl.textContent = "PKR " + highest.toFixed(2);
+        }
+
+        renderHomeSummary();
+    </script>
+</body>
+
+</html>

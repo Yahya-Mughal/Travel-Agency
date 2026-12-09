@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Trails — Booking Request</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>Horizon Trails Travel Agency</h1>
+        <nav aria-label="Main Navigation">
+            <a href="index.html">Home</a>
+            <a href="planner.html">Trip Planner</a>
+            <a href="registration.html" class="active">Booking Request</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Travel Booking Request Form</h2>
+            <form id="booking-form" novalidate>
+                <fieldset>
+                    <legend>Traveller Details</legend>
+
+                    <div class="form-group">
+                        <label for="full-name">Full Name *</label>
+                        <input type="text" id="full-name" name="fullName" placeholder="e.g., Bilal Ahmed">
+                        <span class="error-text" id="err-name"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="e.g., bilal@example.com">
+                        <span class="error-text" id="err-email"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age (16–65) *</label>
+                        <input type="number" id="age" name="age" placeholder="22">
+                        <span class="error-text" id="err-age"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pref-date">Preferred Departure Date *</label>
+                        <input type="date" id="pref-date" name="prefDate">
+                        <span class="error-text" id="err-date"></span>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Trip Preferences</legend>
+
+                    <div class="form-group">
+                        <label for="trip-category">Preferred Trip Category *</label>
+                        <select id="trip-category" name="tripCategory">
+                            <option value="">-- Select a Category --</option>
+                            <option value="Northern Areas of Pakistan">Northern Areas of Pakistan</option>
+                            <option value="Inner City">Inner City</option>
+                            <option value="City to City">City to City</option>
+                        </select>
+                        <span class="error-text" id="err-category"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <p class="group-label">Seating / Travel Style *</p>
+                        <label class="inline-option">
+                            <input type="radio" name="travelStyle" value="Standard Group" checked> Standard Group
+                        </label>
+                        <label class="inline-option">
+                            <input type="radio" name="travelStyle" value="Flexible Small Group"> Flexible Small Group
+                        </label>
+                        <span class="error-text" id="err-style"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <p class="group-label">Add-on Preferences (Select at least one) *</p>
+                        <label class="inline-option">
+                            <input type="checkbox" name="addons" value="Local Guide"> Local Guide
+                        </label>
+                        <label class="inline-option">
+                            <input type="checkbox" name="addons" value="Pickup & Drop-off"> Pickup &amp; Drop-off
+                        </label>
+                        <label class="inline-option">
+                            <input type="checkbox" name="addons" value="Meal Stop Assistance"> Meal Stop Assistance
+                        </label>
+                        <span class="error-text" id="err-addons"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Special Notes (Max 200 characters)</label>
+                        <textarea id="comments" name="comments" rows="3" maxlength="200"
+                            placeholder="Any seating or travel notes..."></textarea>
+                        <small id="char-count">0 / 200 characters</small>
+                        <span class="error-text" id="err-comments"></span>
+                    </div>
+                </fieldset>
+
+                <div class="form-buttons">
+                    <button type="submit">Submit Booking Request</button>
+                    <button type="reset" class="btn-secondary">Reset Form</button>
+                </div>
+            </form>
+
+            <section id="submission-summary" class="summary-box hidden"></section>
+        </section>
+    </main>
+
+    <script src="registration.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Trails — Trip Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>Horizon Trails Travel Agency</h1>
+        <nav aria-label="Main Navigation">
+            <a href="index.html">Home</a>
+            <a href="planner.html" class="active">Trip Planner</a>
+            <a href="registration.html">Booking Request</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Browse Available Tours</h2>
+            <div class="filter-bar">
+                <label for="search-input">Search by Name:</label>
+                <input type="text" id="search-input" placeholder="e.g., Hunza, Lahore...">
+
+                <label for="category-filter">Category:</label>
+                <select id="category-filter">
+                    <option value="ALL">All Categories</option>
+                    <option value="Northern Areas of Pakistan">Northern Areas of Pakistan</option>
+                    <option value="Inner City">Inner City</option>
+                    <option value="City to City">City to City</option>
+                </select>
+
+                <button type="button" id="reset-filters-btn" class="btn-secondary">Reset Filters</button>
+            </div>
+            <p id="planner-feedback" class="feedback-msg"></p>
+            <div id="catalogue-container" class="catalogue-grid"></div>
+        </section>
+
+        <section class="card">
+            <div class="plan-header">
+                <h2>Your Selected Trip Plan</h2>
+                <button type="button" id="clear-plan-btn" class="btn-danger">Clear Plan</button>
+            </div>
+
+            <label class="checkbox-inline">
+                <input type="checkbox" id="student-checkbox">
+                Apply Student Discount (15% off subtotal for students)
+            </label>
+
+            <div class="table-wrapper">
+                <table id="plan-table">
+                    <thead>
+                        <tr>
+                            <th>Tour</th>
+                            <th>Unit Fare</th>
+                            <th>Quantity</th>
+                            <th>Tour Cost</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="plan-body"></tbody>
+                </table>
+            </div>
+            <p id="empty-plan-msg">No tours selected yet. Add a tour above to start your plan.</p>
+
+            <section id="quotation-box" class="quotation-panel">
+                <h3>Quotation Summary</h3>
+                <p>Distinct Tours Selected: <strong id="quote-distinct">0</strong></p>
+                <p>Subtotal: <strong id="quote-subtotal">PKR 0.00</strong></p>
+                <p>Discount Applied: <strong id="quote-discount">PKR 0.00</strong></p>
+                <p>Service Charge: <strong id="quote-service">PKR 0.00</strong></p>
+                <p class="total-line">Final Total: <strong id="quote-total">PKR 0.00</strong></p>
+            </section>
+
+            <div class="budget-panel">
+                <h3>Budget Checker</h3>
+                <label for="budget-input">Enter Your Budget (PKR):</label>
+                <input type="text" id="budget-input" placeholder="e.g., 25000">
+                <button type="button" id="check-budget-btn">Check Budget</button>
+                <p id="budget-result" class="budget-status"></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="planner.js"></script>
+</body>
+
+</html>
